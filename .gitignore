@@ -1,0 +1,6 @@
+# Local-only reference snapshots and build outputs
+baseline-1.8.27/
+vendor-src/
+dist/
+**/node_modules/
+*.log
