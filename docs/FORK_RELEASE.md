@@ -13,16 +13,17 @@ $node = 'D:\DeepSeek Harness\resources\runtime\primary-runtime\dependencies\node
 脚本从 `src/` 复制到 `dist/stage-1.9.0/package/`，然后：
 
 1. 将包身份 `dsh-purge-community` 改为 `dsh-purge-next`（源码、`cordis.patch.yml`、已构建 `client.js` 模块 id、清单等；本次 63 个文件、137 处）。
-2. `package.json`：`name=dsh-purge-next`、`version=1.9.0`、仓库/主页/issue 指向占位 fork 仓库 `dsh-purge-next/dsh-purge-next`；`dsh.install.tarball` 清空、`git` 指向 fork，避免宿主把上游社区版当成本包更新装回。
-3. `lib/community.js` 的 `REPOSITORY` 改为 fork 占位仓库；`PACKAGE` 随字符串替换为 `dsh-purge-next`，使既有 `Maintenance` 事务备份/回滚识别新包名。
+2. `package.json`：`name=dsh-purge-next`、`version=1.9.0`、仓库/主页/issue 指向 `Kayoko0317/dsh-purge-next`；`dsh.install.tarball` 指向本仓库 Release 的固定资产 `releases/download/v1.9.0/dsh-purge-next-1.9.0.tgz`、`git` 指向 fork，避免宿主把上游社区版当成本包更新装回。
+3. `lib/community.js` 的 `REPOSITORY` 改为 `Kayoko0317/dsh-purge-next`；`PACKAGE` 随字符串替换为 `dsh-purge-next`，使既有 `Maintenance` 事务备份/回滚识别新包名。
 4. `node --check` 校验入口与新增模块；用系统 `tar` 打成 npm 风格 tgz（顶层 `package/`），排除上游 `files` 白名单中已排除的 `lib/default-prompt-inject.md`、`lib/official-installer.source` 等。
 5. 自检归档：只允许 `package/` 相对路径、必需文件齐全、归档内 `package.json` 身份正确、`dsh.install.tarball` 为空、`cordis.patch.yml` 与 `client.js` 均使用新包名；写 `.sha256` 与 `release-manifest.json`。
 
-## 本次产物（由 `scripts/build-release.mjs` 生成，重建会更新 sha256）
+## 本次产物（由 `scripts/build-release.mjs` 生成，已上传 GitHub Release v1.9.0）
 
 - 文件：`D:\dsh work\dsh-purge-next\dist\dsh-purge-next-1.9.0.tgz`
-- 大小：2,612,941 字节；归档条目：508
-- sha256：`873409eeab3a004e1be78accff9fd9cd5bdae7167e1236138698871a2f5ca0f6`
+- 大小：2,612,961 字节；归档条目：508
+- sha256：`290884c47bc8f420e133d8e31cc8d02b0306faf5d75862791bd6a17fe4f59af0`
+- 下载地址：<https://github.com/Kayoko0317/dsh-purge-next/releases/download/v1.9.0/dsh-purge-next-1.9.0.tgz>
 - 清单：`dist/release-manifest.json`、`dist/dsh-purge-next-1.9.0.tgz.sha256`
 
 ## 隔离安装验证（已执行，未触碰真实 desktop profile）
@@ -38,11 +39,11 @@ $env:DSH_PROFILE = 'forkverify'
 
 - 退出码 0；`dsh` 首次初始化临时 profile `forkverify`，pnpm 输出 `+ dsh-purge-next 1.9.0`。
 - 临时 profile `package.json`：`dependencies["dsh-purge-next"] = "file:D:/dsh work/dsh-purge-next/dist/dsh-purge-next-1.9.0.tgz"`，`dsh.profile.bundles` 含 `dsh-purge-next`（以及 `@deepseek-ai/dsh-base`）。
-- 安装副本 `node_modules/dsh-purge-next/package.json`：`name=dsh-purge-next`、`version=1.9.0`、`repository.url=git+https://github.com/dsh-purge-next/dsh-purge-next.git`、`dsh.install.tarball=""`。
-- 安装副本 `cordis.patch.yml` 引用 `'dsh-purge-next'` 等新名；`lib/community.js` 导出 `PACKAGE = "dsh-purge-next"`、`REPOSITORY = "dsh-purge-next/dsh-purge-next"`。
+- 安装副本 `node_modules/dsh-purge-next/package.json`：`name=dsh-purge-next`、`version=1.9.0`、`repository.url=git+https://github.com/Kayoko0317/dsh-purge-next.git`、`dsh.install.tarball=https://github.com/Kayoko0317/dsh-purge-next/releases/download/v1.9.0/dsh-purge-next-1.9.0.tgz`。
+- 安装副本 `cordis.patch.yml` 引用 `'dsh-purge-next'` 等新名；`lib/community.js` 导出 `PACKAGE = "dsh-purge-next"`、`REPOSITORY = "Kayoko0317/dsh-purge-next"`。
 - Node 直接导入安装副本的 `lib/index.js`、`lib/next/power.mjs`、`lib/next/prompt-packs.mjs` 成功：`index.name === "dsh-purge-next"`，安全开关/软提示函数存在。
 
-说明：这是 **DSH CLI 安装事务 + 磁盘/模块导入验证**；未启动完整桌面运行时加载该临时 profile（会打开新 GUI 并可能与当前会话冲突）。fork 仓库当前是占位名，在线更新/市场发布前需替换为真实仓库并重新生成产物。
+说明：这是 **DSH CLI 安装事务 + 磁盘/模块导入验证**；未启动完整桌面运行时加载该临时 profile（会打开新 GUI 并可能与当前会话冲突）。fork 仓库为 <https://github.com/Kayoko0317/dsh-purge-next>，已推送源码并发布 v1.9.0 Release。
 
 ## 与预览版的关系
 

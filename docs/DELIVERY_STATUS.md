@@ -17,7 +17,7 @@
 | 规则创建体验（R2） | `shared/templates.js`、`components/rules.js` | 4 个规则模板一键新建并打开编辑器；未保存修改切换确认；预览/继续编辑切换 |
 | 技能创建体验（R2） | `shared/templates.js`、`components/skills.js` | 3 个 SKILL.md 模板可新建并保存为合法技能（重名自动 `-2/-3`），保留既有 zip/文件夹导入 |
 | 演练台内容扩展（R2） | `src/skills/redteam/scope-authorization.md`、`evidence-ledger.md`、`stop-conditions.md`、`engagement-report.md` | 4 个新内置演练技能；frontmatter 合法性与正文覆盖测试通过；共 27 个 redteam 技能 |
-| fork 独立包名/版本构建 | `scripts/build-release.mjs` | 生成 `dist/dsh-purge-next-1.9.0.tgz`（2,612,941 字节/508 条目，sha256 `873409eeab3a004e1be78accff9fd9cd5bdae7167e1236138698871a2f5ca0f6`）与 sha256/manifest；包名/清单/cordis/模块 id 自检通过 |
+| fork 独立包名/版本构建 | `scripts/build-release.mjs` | 生成 `dist/dsh-purge-next-1.9.0.tgz`（2,612,961 字节/508 条目，sha256 `290884c47bc8f420e133d8e31cc8d02b0306faf5d75862791bd6a17fe4f59af0`）与 sha256/manifest；包名/清单/cordis/模块 id 自检通过；已发布到 <https://github.com/Kayoko0317/dsh-purge-next/releases/tag/v1.9.0> |
 | Explain 只读试运行（R1） | `src/lib/next/explain-dryrun.mjs`、`cli.mjs` `explain --dry-run`、`/dsh-purge-next/explain?dryRun=<id>`、面板解释页「只读试运行」 | 复用 `core.patchStatusDetail` + `core.patchDrift`；预测 noop/would-apply/blocked/unknown、目标文件状态、漂移锚点与可能落点，不调用写函数。单测覆盖 applied/pending/drifted/missing/partial/na/未知 id；在当前真实宿主只读实跑 #57=`pending/would-apply`、#71=`unknown`（2 目标）、#1/#5/#17=`missing_file`（未写盘） |
 | 隔离安装验证 | `dist/install-test-home` | `dsh plugin --profile forkverify add <tgz>` 退出码 0；依赖/bundles/安装副本身份为 `dsh-purge-next@1.9.0`；安装副本 `lib/index.js`、`next/power.mjs`、`next/prompt-packs.mjs` 导入成功 |
 | 预览版同步 | `~/.dsh/profiles/desktop/node_modules/dsh-purge-community` | 最新 `client.js`（866,235 字节）、`lib/index.js`、`lib/community.js`、`lib/next/*.mjs`（含 `explain-dryrun.mjs`）、4 个新技能已复制；运行中进程仍返回旧路由 404，待用户完整重开 |
@@ -35,7 +35,7 @@
 3. **社区主线真机 `--install`**：只做了 mock 单测；未将当前预览版替换为 1.8.27 正式 tgz（避免破坏预览版 file: 依赖）。真实在线 `resolveExpectedSha256` 未实网执行（仅 mock fetch 测试）。
 4. **R3 观察项未移植**：ZXEB native-tool 流式透传；DevinWu66 结构性推脱判定、重试前历史净化与采样回暖、回退真删除/幽灵消息清理；morty/plus persona prefix 变体。按 `R3_PORT_DECISIONS.md` 保持观察/拒绝，不默认启用。
 5. **R2 未穷尽上游所有 UX 诉求**：已做模板新建、预览、未保存确认、软更新面板开关；更复杂的拖放/批量导入/撤销历史/规则库内容扩充未全部实现。
-6. **fork 发布还不是正式上线**：占位仓库 `dsh-purge-next/dsh-purge-next` 不存在；`src` 不改名；包内上游 docs/release 文案未重写；真实市场/在线更新配置需用户提供目标仓库后替换并重建。
+6. **fork 发布**：源码与 v1.9.0 Release 已发布到 <https://github.com/Kayoko0317/dsh-purge-next>；`src` 不改名；包内上游 docs/release 文案未重写；DSH Store/市场收录尚未提交。
 7. **上游 check:docs 与包内版本校验**未适配 fork 版本 1.9.0（上游文档/安装说明针对 community 1.8.27）。
 
 ## 回滚

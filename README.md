@@ -6,6 +6,7 @@
 
 - 基线包：`baseline-1.8.27/package/`（只读参照）
 - 工作源码：`src/`（预览版身份仍为 `dsh-purge-community@1.8.27`，`file:D:/dsh work/dsh-purge-next/src`）
+- GitHub 仓库：<https://github.com/Kayoko0317/dsh-purge-next>；Release v1.9.0：<https://github.com/Kayoko0317/dsh-purge-next/releases/tag/v1.9.0>
 - 独立 fork 产物：`dist/dsh-purge-next-1.9.0.tgz`（由 `scripts/build-release.mjs` 生成；见 `docs/FORK_RELEASE.md`）
 - 规格与记录：`docs/NEXT_RELEASE_SPEC.md`、`docs/FORK_LEARNING.md`、`docs/PATCH_INTENTS.md`、`docs/R3_PORT_DECISIONS.md`、`docs/DELIVERY_STATUS.md`
 - 已把最新构建同步到 desktop profile 的已安装副本 `~/.dsh/profiles/desktop/node_modules/dsh-purge-community`；**运行中的 DSH 仍是旧进程，需用户自行完整退出重开后才会加载新宿主路由/客户端与面板开关**（不自动重启、不自动应用）。
@@ -72,7 +73,8 @@ $src  = 'D:\dsh work\dsh-purge-next\src'
 ```
 
 - 产物：`dist/dsh-purge-next-1.9.0.tgz`（约 2.6 MB，508 个归档条目）
-- sha256：`873409eeab3a004e1be78accff9fd9cd5bdae7167e1236138698871a2f5ca0f6`
+- sha256：`290884c47bc8f420e133d8e31cc8d02b0306faf5d75862791bd6a17fe4f59af0`
+- GitHub Release 资产地址：`https://github.com/Kayoko0317/dsh-purge-next/releases/download/v1.9.0/dsh-purge-next-1.9.0.tgz`
 - 已做隔离安装验证：`DSH_HOME=dist\install-test-home`，`dsh plugin --profile forkverify add dist\dsh-purge-next-1.9.0.tgz` 退出码 0；profile 中依赖为 `dsh-purge-next=file:...`，bundles 含 `dsh-purge-next`，安装副本 `package.json` 为 `dsh-purge-next@1.9.0`，`cordis.patch.yml`/`lib/index.js` 导出名/打包模块导入均验证为新身份。**没有安装到真实 desktop profile，也没有重启。**
 
 ## 尚未完成 / 边界
